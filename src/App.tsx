@@ -917,7 +917,7 @@ export default function App() {
 
   const goToScreen = (targetScreen: number) => {
     if (isTransitioningRef.current || isDoorAnimatingRef.current) return;
-    const clamped = Math.max(1, Math.min(targetScreen, 5));
+    const clamped = Math.max(1, Math.min(targetScreen, 4));
     if (clamped === currentScreenRef.current) return;
 
     if (clamped === 1) {
@@ -939,10 +939,7 @@ export default function App() {
     }, 300);
   };
 
-  // Google Maps Direct URLs
-  const rmMahalDirectMap =
-    'https://www.google.com/maps/place/RM+Mahal/@9.9159096,78.0960821,17z/data=!3m1!4b1!4m6!3m5!1s0x3b00cf8382cfb0f1:0x50ea67118ea98590!8m2!3d9.9159096!4d78.0960821!16s%2Fg%2F11v9_3c5p5?entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D';
-
+  // Google Maps Direct URL
   const lathaMahalDirectMap =
     'https://www.google.com/maps/place/Latha+Mahal+A%2FC/@10.036713,78.3305832,17z/data=!3m1!4b1!4m6!3m5!1s0x3b00eb0056b49fff:0x9c609628b89bc801!8m2!3d10.036713!4d78.3305832!16s%2Fg%2F11y35mlgjw?entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D';
 
@@ -1062,7 +1059,6 @@ export default function App() {
     'The Grand Entrance',
     'Ceremonial Sanctum',
     'Royal Invitation',
-    'Engagement Ceremony',
     'Wedding Ceremony',
   ];
 
@@ -1196,46 +1192,10 @@ export default function App() {
         </div>
       </div>
 
-      {/* Screen 4: Engagement Ceremony Page */}
+      {/* Screen 4: Wedding Ceremony Page */}
       <div
         className={`fixed inset-0 w-full h-full bg-[#080506] transition-opacity duration-[3000ms] ease-in-out ${
           currentScreen === 4 ? 'opacity-100 z-20 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
-        }`}
-      >
-        <div className="relative w-full h-full flex items-center justify-center bg-[#080506]">
-          <img
-            src="/assets/screen4.png"
-            alt="Engagement Ceremony - RM Mahal"
-            className="event-card-img"
-          />
-          {currentScreen === 4 && (
-            <>
-              <div className="absolute inset-0 pointer-events-none z-20 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-amber-200/20 to-transparent animate-[goldVeilSweep_2.2s_cubic-bezier(0.16,1,0.3,1)_forwards]" />
-              </div>
-              <a
-                href={rmMahalDirectMap}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  window.open(rmMahalDirectMap, '_blank', 'noopener,noreferrer');
-                }}
-                aria-label="View RM Mahal on Google Maps"
-                title="Open RM Mahal in Google Maps"
-                className="absolute left-1/2 -translate-x-1/2 top-[65.56%] -translate-y-1/2 w-[min(32.42vh,86vw)] h-[5.34vh] rounded-full z-30 cursor-pointer transition-all duration-300 hover:scale-[1.03] active:scale-[0.97] border border-transparent hover:border-[#fbbf24]/50 hover:bg-[#fbbf24]/10 hover:shadow-[0_0_24px_rgba(251,191,36,0.5)] group pointer-events-auto"
-              >
-                <span className="sr-only">View on Google Maps</span>
-              </a>
-            </>
-          )}
-        </div>
-      </div>
-
-      {/* Screen 5: Wedding Ceremony Page */}
-      <div
-        className={`fixed inset-0 w-full h-full bg-[#080506] transition-opacity duration-[3000ms] ease-in-out ${
-          currentScreen === 5 ? 'opacity-100 z-20 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
         }`}
       >
         <div className="relative w-full h-full flex items-center justify-center bg-[#080506]">
@@ -1244,7 +1204,7 @@ export default function App() {
             alt="Wedding Ceremony - Latha Mahal"
             className="event-card-img"
           />
-          {currentScreen === 5 && (
+          {currentScreen === 4 && (
             <>
               <div className="absolute inset-0 pointer-events-none z-20 overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-amber-200/20 to-transparent animate-[goldVeilSweep_2.2s_cubic-bezier(0.16,1,0.3,1)_forwards]" />
@@ -1296,9 +1256,9 @@ export default function App() {
         </div>
       )}
 
-      {/* Floating Right Pagination Dots (1 to 5) */}
+      {/* Floating Right Pagination Dots (1 to 4) */}
       <div className="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-3 pointer-events-auto">
-        {[1, 2, 3, 4, 5].map((screenNum) => {
+        {[1, 2, 3, 4].map((screenNum) => {
           const isActive = screenNum === currentScreen;
           return (
             <button
