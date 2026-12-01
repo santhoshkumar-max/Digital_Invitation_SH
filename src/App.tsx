@@ -874,6 +874,10 @@ export default function App() {
         currentScreenRef.current = 2;
         setCurrentScreen(2);
         isDoorAnimatingRef.current = false;
+        isTransitioningRef.current = true;
+        setTimeout(() => {
+          isTransitioningRef.current = false;
+        }, 350);
       }
     };
 
@@ -936,7 +940,7 @@ export default function App() {
 
     setTimeout(() => {
       isTransitioningRef.current = false;
-    }, 300);
+    }, 750);
   };
 
   // Google Maps Direct URL
@@ -945,7 +949,8 @@ export default function App() {
 
   useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaY) < 1.5) return;
+      e.preventDefault();
+      if (Math.abs(e.deltaY) < 4) return;
       if (!audioStartedRef.current && !isMutedRef.current && !userMutedRef.current) startAudio();
 
       const screen = currentScreenRef.current;
@@ -1142,7 +1147,7 @@ export default function App() {
 
       {/* Screen 1 & Screen 2: 3D Grand Entrance & Ceremonial Sanctum */}
       <div
-        className={`fixed inset-0 w-full h-full bg-[#080506] transition-opacity duration-1000 ease-in-out ${
+        className={`fixed inset-0 w-full h-full bg-[#080506] transition-opacity duration-700 ease-in-out ${
           currentScreen <= 2
             ? 'opacity-100 z-10 pointer-events-auto'
             : 'opacity-0 z-0 pointer-events-none'
@@ -1179,13 +1184,13 @@ export default function App() {
 
       {/* Screen 3: Invitation Page */}
       <div
-        className={`fixed inset-0 w-full h-full bg-[#080506] transition-opacity duration-[3000ms] ease-in-out ${
+        className={`fixed inset-0 w-full h-full bg-[#080506] transition-opacity duration-700 ease-in-out ${
           currentScreen === 3 ? 'opacity-100 z-20 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
         }`}
       >
         <div className="relative w-full h-full flex items-center justify-center bg-[#080506]">
           <img
-            src="/assets/screen3.png"
+            src="/assets/screen3.png?v=2"
             alt="A Beautiful Beginning"
             className="event-card-img"
           />
@@ -1194,7 +1199,7 @@ export default function App() {
 
       {/* Screen 4: Wedding Ceremony Page */}
       <div
-        className={`fixed inset-0 w-full h-full bg-[#080506] transition-opacity duration-[3000ms] ease-in-out ${
+        className={`fixed inset-0 w-full h-full bg-[#080506] transition-opacity duration-700 ease-in-out ${
           currentScreen === 4 ? 'opacity-100 z-20 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none'
         }`}
       >
@@ -1228,8 +1233,8 @@ export default function App() {
         </div>
       </div>
 
-      {/* Scroll Up bouncing prompt: persistent on all screens */}
-      {showScrollPrompt && (
+      {/* Scroll Up bouncing prompt: hidden on the last screen */}
+      {showScrollPrompt && currentScreen < 4 && (
         <div className="fixed inset-x-0 bottom-0 z-30 flex justify-center pb-6 sm:pb-8 pointer-events-none animate-[fadeIn_0.8s_ease-out_forwards]">
           <div
             onClick={() => goToScreen(currentScreen + 1)}
